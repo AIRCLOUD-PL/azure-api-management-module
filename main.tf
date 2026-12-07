@@ -273,11 +273,10 @@ resource "azurerm_monitor_diagnostic_setting" "diagnostic_settings" {
     }
   }
 
-  dynamic "metric" {
-    for_each = each.value.metrics
+  dynamic "enabled_metric" {
+    for_each = [for m in each.value.metrics : m if m.enabled]
     content {
-      category = metric.value.category
-      enabled  = metric.value.enabled
+      category = enabled_metric.value.category
     }
   }
 }

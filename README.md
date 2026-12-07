@@ -4,7 +4,7 @@
 
 # azure-api-management-module
 
-**Azure API Management Terraform module — parameterised, azurerm 4.x, CI-validated.**
+**Azure API Management Terraform module — parameterised, azurerm 5.x, CI-validated.**
 
 [![CI](https://github.com/AIRCLOUD-PL/azure-api-management-module/actions/workflows/ci.yml/badge.svg)](https://github.com/AIRCLOUD-PL/azure-api-management-module/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -41,7 +41,7 @@ Pin the module to a release tag:
 
 ```hcl
 module "api_management" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-api-management-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-api-management-module.git?ref=v2.0.0"
 
   # required inputs
   environment         = "..."
@@ -58,7 +58,7 @@ All inputs and outputs are listed in the generated reference below ([Inputs](#in
 
 ```hcl
 module "api_management" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-api-management-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-api-management-module.git?ref=v2.0.0"
 
   resource_group_name = "rg-apim"
   location           = "East US"
@@ -78,7 +78,7 @@ module "api_management" {
 
 ```hcl
 module "api_management_enterprise" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-api-management-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-api-management-module.git?ref=v2.0.0"
 
   resource_group_name = "rg-apim"
   location           = "East US"
@@ -266,16 +266,16 @@ This module is licensed under the MIT License.
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 5.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 4.81.0 |
-| <a name="provider_random"></a> [random](#provider\_random) | 3.9.1 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 5.0 |
+| <a name="provider_random"></a> [random](#provider\_random) | n/a |
 
 ## Modules
 
@@ -284,7 +284,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_api_management.main](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/api_management) | resource |
 | [azurerm_api_management_api.apis](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/api_management_api) | resource |
 | [azurerm_api_management_api_operation.operations](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/api_management_api_operation) | resource |
@@ -310,7 +310,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_additional_location"></a> [additional\_location](#input\_additional\_location) | Additional location configurations for multi-region deployment | <pre>list(object({<br/>    location = string<br/>    capacity = optional(number, 1)<br/>    zones    = optional(list(string))<br/>  }))</pre> | `[]` | no |
 | <a name="input_api_management_name"></a> [api\_management\_name](#input\_api\_management\_name) | Name of the API Management service. If null, will be auto-generated. | `string` | `null` | no |
 | <a name="input_apis"></a> [apis](#input\_apis) | API configurations | <pre>map(object({<br/>    name         = string<br/>    display_name = string<br/>    description  = optional(string)<br/>    path         = string<br/>    protocols    = optional(list(string), ["https"])<br/>    revision     = optional(string, "1")<br/>    service_url  = optional(string)<br/>    subscription_key_parameter_names = optional(object({<br/>      header = string<br/>      query  = string<br/>      }), {<br/>      header = "Ocp-Apim-Subscription-Key"<br/>      query  = "subscription-key"<br/>    })<br/>    import = optional(object({<br/>      content_format = string<br/>      content_value  = string<br/>      wsdl_selector = optional(object({<br/>        service_name  = string<br/>        endpoint_name = string<br/>      }))<br/>    }))<br/>    policy = optional(object({<br/>      xml_content = string<br/>      xml_link    = optional(string)<br/>    }))<br/>    operations = optional(map(object({<br/>      display_name = string<br/>      method       = string<br/>      url_template = string<br/>      description  = optional(string)<br/>      policy = optional(object({<br/>        xml_content = string<br/>        xml_link    = optional(string)<br/>      }))<br/>    })), {})<br/>  }))</pre> | `{}` | no |
@@ -350,7 +350,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_api_ids"></a> [api\_ids](#output\_api\_ids) | API Management API IDs |
 | <a name="output_api_management_additional_locations"></a> [api\_management\_additional\_locations](#output\_api\_management\_additional\_locations) | API Management additional locations |
 | <a name="output_api_management_gateway_url"></a> [api\_management\_gateway\_url](#output\_api\_management\_gateway\_url) | API Management gateway URL |
